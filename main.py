@@ -1,19 +1,18 @@
-"""Tagline entry for 'The Nightshift Tagline Contest': one line, at most 100 characters and fewer than 15 words."""
+"""One-line entry for the make.fun bounty "The Nightshift Tagline Contest" — up to 100 characters and fewer than 15 words."""
 
 import os
 
 MAX_CHARS = 100
-MAX_WORDS = 15
-
 ENTRY_LINE = 'Nightshift: the x402 economy, counted on-chain and corrected in public.'
 
 
-def emit_entry() -> None:
+def emit_entry():
+    """Write the entry line to /output/entry.txt with no trailing newline."""
     assert 1 <= len(ENTRY_LINE) <= MAX_CHARS
-    assert len(ENTRY_LINE.split()) < MAX_WORDS
+    assert len(ENTRY_LINE.split()) < 15
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ENTRY_LINE)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY_LINE)
 
 
 if __name__ == "__main__":
